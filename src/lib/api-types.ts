@@ -268,6 +268,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/holdings/import/recipient": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Holdings Import Recipient
+         * @description Display the destination before the client sends any holdings.
+         */
+        get: operations["holdings_import_recipient_api_holdings_import_recipient_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/holdings/import": {
         parameters: {
             query?: never;
@@ -281,6 +301,7 @@ export interface paths {
          * Import Holdings
          * @description 自由文本/CSV 持仓描述 → LLM 解析成结构化持仓。GUI 小白粘贴券商持仓、agent 批量录入都走这。
          *
+         *     两种操作都需要 allow_llm_origin 与当前服务来源一致，否则返回 403。
          *     commit=false（默认）：只返回解析预览，**不落盘**（让用户/GUI 先确认）。
          *     commit=true：**非破坏**写入 —— 只加 portfolio 里还没有的 symbol、cash 只填当前为 0 的币种，
          *     已存在的 symbol / 已有余额的币种跳过并在 summary 里报告，绝不覆盖真实数据（重复导入幂等）。
@@ -2383,6 +2404,14 @@ export interface components {
             /** Pnl */
             pnl?: number | null;
         };
+        /** HoldingsImportRecipient */
+        HoldingsImportRecipient: {
+            /**
+             * Origin
+             * @description 模型服务来源，仅含协议、主机和非默认端口
+             */
+            origin: string;
+        };
         /**
          * HoldingsImportRequest
          * @description POST /api/holdings/import body — 自由文本/CSV 持仓描述 → 结构化持仓
@@ -2393,6 +2422,11 @@ export interface components {
              * @description 自然语言或 CSV 持仓描述
              */
             content: string;
+            /**
+             * Allow Llm Origin
+             * @description 用户明确批准本次发送的模型服务来源，预览也需要
+             */
+            allow_llm_origin?: string | null;
             /**
              * Commit
              * @description false=只预览解析结果不落盘；true=非破坏写入（只加新 symbol、cash 只填当前为 0 的币种）
@@ -3676,6 +3710,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    holdings_import_recipient_api_holdings_import_recipient_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HoldingsImportRecipient"];
                 };
             };
         };
