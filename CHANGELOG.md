@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/longsizhuo/invest-gui/compare/v0.4.0...v0.4.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **holdings:** confirm model destination for both preview and import ([#25](https://github.com/longsizhuo/invest-gui/issues/25)) ([dc6ab6b](https://github.com/longsizhuo/invest-gui/commit/dc6ab6b3430b47d1c5f30a6d43d57d8e66f0aee4))
+
 ## [0.4.0](https://github.com/longsizhuo/invest-gui/compare/v0.3.0...v0.4.0) (2026-10-08)
 
 
