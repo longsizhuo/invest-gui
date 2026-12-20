@@ -31,6 +31,7 @@ export type StrategyWriteResponse = components["schemas"]["StrategyWriteResponse
 export type HoldingV2 = components["schemas"]["HoldingV2"];
 export type HoldingQuote = components["schemas"]["HoldingQuote"];
 export type HoldingsListResponse = components["schemas"]["HoldingsListResponse"];
+export type HoldingsImportRecipient = components["schemas"]["HoldingsImportRecipient"];
 export type HoldingsImportRequest = components["schemas"]["HoldingsImportRequest"];
 export type HoldingsImportResponse = components["schemas"]["HoldingsImportResponse"];
 
@@ -298,8 +299,8 @@ export async function deleteJSON<TRes>(url: string): Promise<TRes> {
  * 持仓导入：自由文本/CSV → LLM 解析。
  * commit=false 只预览不落盘；commit=true 非破坏写入（只加新 symbol、cash 只填当前为 0 的币种）。
  */
-export async function importHoldings(content: string, commit: boolean): Promise<HoldingsImportResponse> {
-  return postJSON<HoldingsImportRequest, HoldingsImportResponse>(SWR_KEYS.HOLDINGS_IMPORT, { content, commit });
+export async function importHoldings(content: string, commit: boolean, origin: string): Promise<HoldingsImportResponse> {
+  return postJSON<HoldingsImportRequest, HoldingsImportResponse>(SWR_KEYS.HOLDINGS_IMPORT, { content, commit, allow_llm_origin: origin });
 }
 
 /**

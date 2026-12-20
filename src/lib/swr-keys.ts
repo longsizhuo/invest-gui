@@ -18,6 +18,8 @@ export const SWR_KEYS = {
   /** GET /api/holdings —— 通用化持仓列表（含行情） */
   HOLDINGS: "/api/holdings",
 
+  /** 模型服务来源，用于发送持仓前的确认 */
+  HOLDINGS_RECIPIENT: "/api/holdings/import/recipient",
   /** POST /api/holdings/import —— 自由文本/CSV → LLM 解析持仓（SmartImportHoldings 写后 mutate HOLDINGS） */
   HOLDINGS_IMPORT: "/api/holdings/import",
 
